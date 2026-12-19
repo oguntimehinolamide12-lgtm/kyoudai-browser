@@ -33,6 +33,8 @@ Tools: `browser_search`, `browser_open` (by ref or URL), `browser_read`, `browse
 
 Keyboard (daily-driver): `Ctrl/Cmd+T` or `Alt+T` new tab · `Ctrl/Cmd+W` or `Alt+W` close tab · `Ctrl/Cmd+L` address bar · `Ctrl/Cmd+R` reload · `Ctrl+Tab`/`Ctrl+Shift+Tab` switch tabs · `Alt+1–9` jump to tab · `Alt+←/→` back/forward. (Browsers reserve some Ctrl combos at chrome level — the Alt twins always reach the page.)
 
+Full usage — server run book, shortcuts, MCP client setup (Claude Code/Codex/OpenCode), lease etiquette, security model: **[MANUAL.md](MANUAL.md)**.
+
 ## License
 
 MIT — see [LICENSE](LICENSE).
