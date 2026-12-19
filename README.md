@@ -20,6 +20,19 @@ python3 -m pytest tests -q
 
 Pure Python stdlib (≥3.11) for the pilot; the server/UI need no build step.
 
+## MCP server (for AI agents)
+
+`mcp_server.py` exposes the pilot to any MCP-capable agent (Claude Code, Codex, OpenCode, …) over stdio:
+
+```sh
+python3 server.py &                 # browser server on :7613 first
+kyoudai-browser-mcp                 # or: python3 -m mcp_server
+```
+
+Tools: `browser_search`, `browser_open` (by ref or URL), `browser_read`, `browser_fill`, `browser_click`, `browser_lease` (acquire/release/takeover/status — hand the browser between agent and human safely). Override the server URL with `--base-url` or `KYOUDAI_BROWSER_URL`.
+
+Keyboard (daily-driver): `Ctrl/Cmd+T` or `Alt+T` new tab · `Ctrl/Cmd+W` or `Alt+W` close tab · `Ctrl/Cmd+L` address bar · `Ctrl/Cmd+R` reload · `Ctrl+Tab`/`Ctrl+Shift+Tab` switch tabs · `Alt+1–9` jump to tab · `Alt+←/→` back/forward. (Browsers reserve some Ctrl combos at chrome level — the Alt twins always reach the page.)
+
 ## License
 
 MIT — see [LICENSE](LICENSE).

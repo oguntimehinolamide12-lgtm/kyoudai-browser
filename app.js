@@ -1813,6 +1813,50 @@ engineSelect.addEventListener("change", function () {
   engineSelect.value = ENGINE_VALUE;
 });
 
+/* ---------- keyboard shortcuts (daily-driver) ----------
+   Ctrl/Cmd+T isn't interceptable in every browser, but where the
+   page can take it (and everywhere else) these keep hands on keys:
+   T new tab · W close tab · L omnibox · R reload · Alt+1-9 switch. */
+document.addEventListener("keydown", function (event) {
+  var mod = event.ctrlKey || event.metaKey;
+  var key = event.key || "";
+  var lower = key.toLowerCase();
+  if ((mod && lower === "t") || (event.altKey && lower === "t")) {
+    event.preventDefault();
+    newTab();
+  } else if ((mod && lower === "w") || (event.altKey && lower === "w")) {
+    event.preventDefault();
+    var current = activeTab();
+    if (current) { closeTab(current.id); }
+  } else if (mod && lower === "l") {
+    event.preventDefault();
+    omniboxInput.focus();
+    omniboxInput.select();
+  } else if (mod && lower === "r") {
+    event.preventDefault();
+    reloadCurrent();
+  } else if (event.altKey && key === "ArrowLeft") {
+    event.preventDefault();
+    historyBack();
+  } else if (event.altKey && key === "ArrowRight") {
+    event.preventDefault();
+    historyForward();
+  } else if (event.altKey && /^[1-9]$/.test(key)) {
+    var idx = parseInt(key, 10) - 1;
+    if (tabs[idx]) {
+      event.preventDefault();
+      activateTab(tabs[idx].id);
+    }
+  } else if (mod && key === "Tab") {
+    event.preventDefault();
+    if (tabs.length > 1) {
+      var activeIndex = tabs.findIndex(function (t) { return t.id === activeTabId; });
+      var next = tabs[(activeIndex + (event.shiftKey ? -1 : 1) + tabs.length) % tabs.length];
+      if (next) { activateTab(next.id); }
+    }
+  }
+});
+
 /* ---------- boot ---------- */
 
 function boot() {
